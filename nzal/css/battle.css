@@ -1,0 +1,219 @@
+/* Battle Mode Styles */
+body.battle-mode {
+    overflow: hidden;
+}
+
+.battle-container {
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - 85px); /* Minus header */
+    padding: 1rem;
+    gap: 1rem;
+}
+
+/* Versus Banner */
+.versus-banner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(90deg, rgba(59, 130, 246, 0.2), rgba(239, 68, 68, 0.2));
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    padding: 1rem 2rem;
+    position: relative;
+}
+
+.vs-badge {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    background: var(--bg-tertiary);
+    color: #fff;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 1.2rem;
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    border: 2px solid var(--border-light);
+    z-index: 2;
+}
+
+.player-info {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.player-info.opponent {
+    flex-direction: row-reverse;
+}
+
+.player-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 1.2rem;
+    color: #fff;
+    border: 2px solid;
+    box-shadow: 0 0 15px rgba(0,0,0,0.3);
+}
+
+.player-avatar.you {
+    background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+    border-color: #60a5fa;
+    box-shadow: 0 0 15px var(--primary-glow);
+}
+
+.player-avatar.opp {
+    background: linear-gradient(135deg, #ef4444, #b91c1c);
+    border-color: #f87171;
+    box-shadow: 0 0 15px var(--danger-glow);
+}
+
+.player-details {
+    display: flex;
+    flex-direction: column;
+}
+
+.player-details.opponent {
+    text-align: right;
+}
+
+.player-name {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #fff;
+}
+
+.player-rank {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.battle-timer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.time-display {
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--warning);
+    font-variant-numeric: tabular-nums;
+    text-shadow: 0 0 10px rgba(245, 158, 11, 0.3);
+}
+
+.time-label {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+/* Split Code Arenas */
+.arenas-split {
+    display: flex;
+    flex: 1;
+    gap: 1rem;
+    overflow: hidden;
+}
+
+.arena {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    overflow: hidden;
+}
+
+.arena-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem 1rem;
+    background: var(--bg-tertiary);
+    border-radius: var(--radius-md);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.arena-header.you {
+    color: var(--primary-accent);
+    border-top: 3px solid var(--primary-accent);
+}
+
+.arena-header.opp {
+    color: var(--danger);
+    border-top: 3px solid var(--danger);
+}
+
+.arena-content {
+    flex: 1;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    background: var(--bg-secondary);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Progress Overlay for Opponent */
+.opp-progress {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 1rem;
+    background: rgba(15, 22, 41, 0.9);
+    border-top: 1px solid var(--border-light);
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.progress-text {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+.progress-bar {
+    height: 8px;
+    background: var(--bg-tertiary);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.progress-fill.opp-fill {
+    height: 100%;
+    background: var(--danger);
+    width: 65%; /* Dummy value */
+    transition: width 1s ease;
+    box-shadow: 0 0 10px var(--danger-glow);
+}
+
+/* Animations */
+@keyframes pulseRed {
+    0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4); }
+    70% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+}
+
+.opp-typing-indicator {
+    font-size: 0.8rem;
+    color: var(--danger);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}

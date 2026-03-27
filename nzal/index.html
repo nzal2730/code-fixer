@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeFixer - Master Programming with Daily Challenges</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon"><i class="fa-solid fa-code"></i></div>
+            <span>CodeFixer</span>
+        </div>
+
+        <nav class="nav-menu">
+            <a href="index.html" class="nav-item active">
+                <i class="fa-solid fa-chart-line"></i> Dashboard
+            </a>
+            <a href="practice.html" class="nav-item">
+                <i class="fa-solid fa-layer-group"></i> Practice Topics
+            </a>
+            <a href="editor.html" class="nav-item">
+                <i class="fa-solid fa-laptop-code"></i> Daily Challenge
+            </a>
+            <a href="battle.html" class="nav-item">
+                <i class="fa-solid fa-khanda"></i> Battle Mode <span style="font-size: 0.6rem; background: var(--danger); padding: 0.1rem 0.3rem; border-radius: 4px; margin-left: auto; color: white;">LIVE</span>
+            </a>
+            <a href="debugger.html" class="nav-item">
+                <i class="fa-solid fa-bug-slash"></i> AI Debugger
+            </a>
+            <a href="leaderboard.html" class="nav-item">
+                <i class="fa-solid fa-trophy"></i> Leaderboard
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+        <header class="page-header">
+            <div>
+                <h1 class="page-title">Welcome back, <span id="welcome-name">Alex</span></h1>
+                <p class="page-subtitle">Your streak is on fire! Keep it going with today's challenge.</p>
+            </div>
+            <div style="display: flex; gap: 1rem; align-items: center;">
+                <button class="btn btn-primary" onclick="window.location.href='editor.html'">
+                    <i class="fa-solid fa-play"></i> Let's Code
+                </button>
+                <div class="header-profile" onclick="window.location.href='profile.html'" style="display:flex; align-items:center; gap:0.5rem; cursor:pointer; padding:0.4rem 1rem 0.4rem 0.4rem; border-radius:50px; background:var(--bg-tertiary); border:1px solid var(--border-light); transition:var(--transition-fast);">
+                    <div class="avatar" id="nav-user-avatar" style="width:32px; height:32px; font-size:0.9rem;">AL</div>
+                    <span id="nav-user-name" style="font-weight:600; font-size:0.9rem; color:#fff;">Alex Coder</span>
+                </div>
+            </div>
+        </header>
+
+        <style>
+            .header-profile:hover {
+                background: rgba(255,255,255,0.05) !important;
+                border-color: var(--primary-accent) !important;
+            }
+        </style>
+
+        <div class="dashboard-container">
+            <!-- Top Stats Row -->
+            <div class="stats-grid">
+                <div class="glass-panel stat-card">
+                    <div class="stat-icon streak"><i class="fa-solid fa-fire"></i></div>
+                    <div class="stat-details">
+                        <div class="stat-value">14 <span style="font-size:1rem;color:var(--text-secondary)">Days</span></div>
+                        <div class="stat-label">Current Streak</div>
+                    </div>
+                </div>
+                <div class="glass-panel stat-card">
+                    <div class="stat-icon solved"><i class="fa-solid fa-check-double"></i></div>
+                    <div class="stat-details">
+                        <div class="stat-value">128</div>
+                        <div class="stat-label">Problems Solved</div>
+                    </div>
+                </div>
+                <div class="glass-panel stat-card">
+                    <div class="stat-icon rank"><i class="fa-solid fa-medal"></i></div>
+                    <div class="stat-details">
+                        <div class="stat-value">Top 5%</div>
+                        <div class="stat-label">Global Ranking</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="main-grid">
+                <!-- Daily Challenge Banner -->
+                <div class="glass-panel main-section daily-banner">
+                    <div class="daily-badge">Today's Challenge</div>
+                    <h2>Valid Parentheses</h2>
+                    <div class="tags">
+                        <span class="tag bg-green">Easy</span>
+                        <span class="tag">Stack</span>
+                        <span class="tag">String</span>
+                    </div>
+                    <p>Given a string s containing just the characters '(', ')', '{', '}', '[' and ']', determine if the input string is valid.</p>
+                    
+                    <div class="action-row">
+                        <div class="players-online">
+                            <i class="fa-regular fa-user"></i> 1,432 solving right now
+                        </div>
+                        <button class="btn btn-primary" onclick="window.location.href='editor.html'">Solve Challenge <i class="fa-solid fa-arrow-right"></i></button>
+                    </div>
+                </div>
+
+                <!-- Recent Badges Component -->
+                <div class="glass-panel main-section recent-badges">
+                    <div class="section-header">
+                        <h3>Recent Badges</h3>
+                        <a href="#" class="view-all">View All</a>
+                    </div>
+                    <div class="badge-list">
+                        <div class="badge-item">
+                            <div class="badge-icon gold"><i class="fa-solid fa-star"></i></div>
+                            <div class="badge-info">
+                                <h4>Algorithms Master</h4>
+                                <p>Solved 50 DP problems</p>
+                            </div>
+                        </div>
+                        <div class="badge-item">
+                            <div class="badge-icon blue"><i class="fa-solid fa-bolt"></i></div>
+                            <div class="badge-info">
+                                <h4>Speed Demon</h4>
+                                <p>First place in a Battle</p>
+                            </div>
+                        </div>
+                        <div class="badge-item">
+                            <div class="badge-icon purple"><i class="fa-solid fa-bug"></i></div>
+                            <div class="badge-info">
+                                <h4>Bug Squasher</h4>
+                                <p>Fixed 10 logical errors</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </main>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Challenge - CodeFixer</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/editor.css">
+</head>
+<body class="editor-mode">
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon"><i class="fa-solid fa-code"></i></div>
+            <span>CodeFixer</span>
+        </div>
+
+        <nav class="nav-menu">
+            <a href="index.html" class="nav-item">
+                <i class="fa-solid fa-chart-line"></i> Dashboard
+            </a>
+            <a href="practice.html" class="nav-item">
+                <i class="fa-solid fa-layer-group"></i> Practice Topics
+            </a>
+            <a href="editor.html" class="nav-item active">
+                <i class="fa-solid fa-laptop-code"></i> Daily Challenge
+            </a>
+            <a href="battle.html" class="nav-item">
+                <i class="fa-solid fa-khanda"></i> Battle Mode <span style="font-size: 0.6rem; background: var(--danger); padding: 0.1rem 0.3rem; border-radius: 4px; margin-left: auto; color: white;">LIVE</span>
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+        <header class="page-header" style="padding: 1rem 2rem;">
+            <div>
+                <h1 class="page-title" style="font-size: 1.5rem;">Daily Challenge</h1>
+            </div>
+            <div style="color: var(--warning); display: flex; align-items: center; gap: 0.5rem; font-weight: bold;">
+                <i class="fa-solid fa-clock"></i> <span id="timer">14:59:02</span> remaining
+            </div>
+        </header>
+
+        <div class="workspace">
+            <!-- Problem Description -->
+            <div class="glass-panel problem-panel">
+                <div class="problem-header">
+                    <h2 class="problem-title">20. Valid Parentheses</h2>
+                    <div class="problem-meta">
+                        <span class="difficulty easy"><i class="fa-solid fa-circle"></i> Easy</span>
+                        <span><i class="fa-regular fa-thumbs-up"></i> 14K</span>
+                        <span><i class="fa-solid fa-tag"></i> Stack, String</span>
+                    </div>
+                </div>
+
+                <div class="problem-content">
+                    <p>Given a string <code>s</code> containing just the characters <code>'('</code>, <code>')'</code>, <code>'{'</code>, <code>'}'</code>, <code>'['</code> and <code>']'</code>, determine if the input string is valid.</p>
+                    
+                    <p>An input string is valid if:</p>
+                    <ul>
+                        <li>Open brackets must be closed by the same type of brackets.</li>
+                        <li>Open brackets must be closed in the correct order.</li>
+                        <li>Every close bracket has a corresponding open bracket of the same type.</li>
+                    </ul>
+
+                    <h4>Example 1:</h4>
+                    <div class="example-box">Input: s = "()"
+Output: true</div>
+
+                    <h4>Example 2:</h4>
+                    <div class="example-box">Input: s = "()[]{}"
+Output: true</div>
+
+                    <h4>Constraints:</h4>
+                    <ul>
+                        <li><code>1 <= s.length <= 10<sup>4</sup></code></li>
+                        <li><code>s</code> consists of parentheses only <code>'()[]{}'</code>.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Code Editor & Console -->
+            <div class="code-panel">
+                <div class="editor-toolbar">
+                    <select class="lang-select">
+                        <option value="javascript">JavaScript (Node.js)</option>
+                        <option value="java">Java (Spring/JDK 17)</option>
+                        <option value="python">Python 3</option>
+                        <option value="cpp">C++ (GCC)</option>
+                    </select>
+
+                    <div class="actions">
+                        <button class="btn btn-secondary" onclick="runCode()">
+                            <i class="fa-solid fa-play"></i> Run Code
+                        </button>
+                        <button class="btn btn-primary" onclick="submitCode()">
+                            <i class="fa-solid fa-cloud-arrow-up"></i> Submit
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Monaco Editor Container -->
+                <div class="editor-container" id="editor-container"></div>
+
+                <div class="glass-panel console-panel">
+                    <div class="console-header">
+                        <span><i class="fa-solid fa-terminal"></i> Test Cases & Output</span>
+                        <span style="font-size: 0.8rem; color: var(--text-muted);">Ready</span>
+                    </div>
+                    <div class="console-output" id="console-output">
+> Ready. Run your code to see the test case results here...
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Monaco Editor Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.38.0/min/vs/loader.min.js"></script>
+    <script>
+        require.config({ paths: { 'vs': 'https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.38.0/min/vs' }});
+        require(['vs/editor/editor.main'], function() {
+            var editor = monaco.editor.create(document.getElementById('editor-container'), {
+                value: [
+                    '/**',
+                    ' * @param {string} s',
+                    ' * @return {boolean}',
+                    ' */',
+                    'var isValid = function(s) {',
+                    '    // Write your code here',
+                    '    ',
+                    '};'
+                ].join('\n'),
+                language: 'javascript',
+                theme: 'vs-dark',
+                automaticLayout: true,
+                minimap: { enabled: false },
+                fontSize: 14,
+                fontFamily: "'Fira Code', monospace",
+                padding: { top: 16 }
+            });
+
+            // Customize Monokai/Dark theme colors to match our app
+            monaco.editor.defineTheme('codefixer-theme', {
+                base: 'vs-dark',
+                inherit: true,
+                rules: [],
+                colors: {
+                    'editor.background': '#0f1629', // Match --bg-secondary
+                    'editor.lineHighlightBackground': '#16203a',
+                    'editorLineNumber.foreground': '#64748b',
+                }
+            });
+            monaco.editor.setTheme('codefixer-theme');
+        });
+
+        function runCode() {
+            const out = document.getElementById('console-output');
+            out.style.color = 'var(--text-primary)';
+            out.innerHTML = '> Compiling and running tests...\n<span style="color:var(--text-muted)">[1/2] Executing logic...</span>';
+            
+            setTimeout(() => {
+                out.innerHTML = '> <span style="color:var(--danger)">Test Case 1 Failed</span>\n\nInput: "()"\nExpected: true\nOutput: undefined';
+            }, 800);
+        }
+
+        function submitCode() {
+            const out = document.getElementById('console-output');
+            out.style.color = 'var(--text-primary)';
+            out.innerHTML = '> Submitting solution for evaluation...';
+            
+            setTimeout(() => {
+                out.innerHTML = '> <span style="color:var(--success)">Accepted! All 114 test cases passed.</span>\n\n<span style="color:var(--primary-accent)">Runtime: 56 ms (Beats 82.5%)</span>\n<span style="color:var(--primary-accent)">Memory: 42.1 MB (Beats 74.3%)</span>\n\n+10 Points Added to your streak!';
+            }, 1200);
+        }
+    </script>
+    <script src="js/app.js"></script>
+</body>
+</html>

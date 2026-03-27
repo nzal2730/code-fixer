@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Code Debugger - CodeFixer</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/editor.css">
+</head>
+<body class="editor-mode">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon"><i class="fa-solid fa-code"></i></div>
+            <span>CodeFixer</span>
+        </div>
+
+        <nav class="nav-menu">
+            <a href="index.html" class="nav-item">
+                <i class="fa-solid fa-chart-line"></i> Dashboard
+            </a>
+            <a href="practice.html" class="nav-item">
+                <i class="fa-solid fa-layer-group"></i> Practice Topics
+            </a>
+            <a href="editor.html" class="nav-item">
+                <i class="fa-solid fa-laptop-code"></i> Daily Challenge
+            </a>
+            <a href="battle.html" class="nav-item">
+                <i class="fa-solid fa-khanda"></i> Battle Mode <span style="font-size: 0.6rem; background: var(--danger); padding: 0.1rem 0.3rem; border-radius: 4px; margin-left: auto; color: white;">LIVE</span>
+            </a>
+            <a href="debugger.html" class="nav-item active">
+                <i class="fa-solid fa-bug-slash"></i> AI Debugger
+            </a>
+            <a href="leaderboard.html" class="nav-item">
+                <i class="fa-solid fa-trophy"></i> Leaderboard
+            </a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <header class="page-header" style="padding: 1rem 2rem;">
+            <div>
+                <h1 class="page-title" style="font-size: 1.5rem;">AI Code Debugger</h1>
+                <p class="page-subtitle">Paste your broken code and our AI will find the syntax and logical errors.</p>
+            </div>
+        </header>
+
+        <div class="workspace">
+            
+            <!-- Code Editor Side -->
+            <div class="code-panel" style="flex: 2;">
+                <div class="editor-toolbar">
+                    <select class="lang-select">
+                        <option value="javascript">JavaScript</option>
+                        <option value="python">Python</option>
+                        <option value="java">Java</option>
+                    </select>
+
+                    <div class="actions">
+                        <button class="btn btn-primary" onclick="detectErrors()">
+                            <i class="fa-solid fa-magnifying-glass-chart"></i> Analyze Code
+                        </button>
+                    </div>
+                </div>
+
+                <div class="editor-container" id="editor-container"></div>
+            </div>
+
+            <!-- Error Feedback Side -->
+            <div class="glass-panel problem-panel" style="flex: 1.5;">
+                <div class="problem-header">
+                    <h2 class="problem-title"><i class="fa-solid fa-robot"></i> AI Analysis Report</h2>
+                </div>
+
+                <div class="problem-content" id="analysis-report">
+                    <div style="text-align: center; color: var(--text-muted); margin-top: 3rem;">
+                        <i class="fa-solid fa-laptop-file" style="font-size: 4rem; margin-bottom: 1rem; opacity: 0.5;"></i>
+                        <p>Waiting for code input.<br>Click "Analyze Code" to detect errors.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Monaco Editor Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.38.0/min/vs/loader.min.js"></script>
+    <script>
+        require.config({ paths: { 'vs': 'https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.38.0/min/vs' }});
+        require(['vs/editor/editor.main'], function() {
+            monaco.editor.defineTheme('codefixer-theme', {
+                base: 'vs-dark',
+                inherit: true,
+                rules: [],
+                colors: {
+                    'editor.background': '#0f1629',
+                    'editor.lineHighlightBackground': '#16203a',
+                }
+            });
+
+            var editor = monaco.editor.create(document.getElementById('editor-container'), {
+                value: [
+                    'function calculateAverage(arr) {',
+                    '    let sum = 0;',
+                    '    for(let i = 0; i <= arr.length; i++) { // BUG HERE',
+                    '        sum += arr[i];',
+                    '    }',
+                    '    return sum / arr.length',
+                    '}',
+                    '',
+                    'let result = calculateAverage([10, 20, 30]);',
+                    'console.log("Average is: " + reslt); // BUG HERE'
+                ].join('\n'),
+                language: 'javascript',
+                theme: 'codefixer-theme',
+                automaticLayout: true,
+                minimap: { enabled: false },
+                fontSize: 14,
+                fontFamily: "'Fira Code', monospace",
+                padding: { top: 16 }
+            });
+        });
+
+        function detectErrors() {
+            const report = document.getElementById('analysis-report');
+            
+            // Show loading
+            report.innerHTML = `
+                <div style="text-align: center; color: var(--primary-accent); margin-top: 3rem;">
+                    <i class="fa-solid fa-circle-notch fa-spin" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+                    <p>Scanning for Syntax and Logical Errors...</p>
+                </div>
+            `;
+
+            // Mock AI response delay
+            setTimeout(() => {
+                report.innerHTML = `
+                    <div style="background: rgba(239, 68, 68, 0.1); border-left: 4px solid var(--danger); padding: 1rem; border-radius: 4px; margin-bottom: 1rem;">
+                        <h4 style="color: var(--danger); margin: 0 0 0.5rem 0; font-size: 1rem;"><i class="fa-solid fa-triangle-exclamation"></i> Reference Error (Line 9)</h4>
+                        <p style="margin: 0; font-size: 0.9rem;">Variable <code style="color: #fca5a5;">reslt</code> is not defined. Did you mean <code style="color: #86efac;">result</code>?</p>
+                    </div>
+
+                    <div style="background: rgba(245, 158, 11, 0.1); border-left: 4px solid var(--warning); padding: 1rem; border-radius: 4px; margin-bottom: 1rem;">
+                        <h4 style="color: var(--warning); margin: 0 0 0.5rem 0; font-size: 1rem;"><i class="fa-solid fa-bug"></i> Logical Array Bound Error (Line 3)</h4>
+                        <p style="margin: 0; font-size: 0.9rem;">Using <code>i <= arr.length</code> will cause an out-of-bounds error on the final iteration because array indices are 0-based. Change it to <code style="color: #86efac;">i < arr.length</code></p>
+                    </div>
+
+                    <div style="background: rgba(16, 185, 129, 0.1); border-left: 4px solid var(--success); padding: 1rem; border-radius: 4px;">
+                        <h4 style="color: var(--success); margin: 0 0 0.5rem 0; font-size: 1rem;"><i class="fa-solid fa-lightbulb"></i> AI Suggestion (Line 6)</h4>
+                        <p style="margin: 0; font-size: 0.9rem;">Missing semicolon at the end of the return statement. While Javascript implements Automatic Semicolon Insertion (ASI), it's best practice to explicitly include it.</p>
+                    </div>
+                `;
+            }, 1200);
+        }
+    </script>
+    <script src="js/app.js"></script>
+</body>
+</html>

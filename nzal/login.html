@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - CodeFixer</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+<body class="auth-page">
+
+    <!-- Abstract background shapes -->
+    <div class="bg-shape shape-1"></div>
+    <div class="bg-shape shape-2"></div>
+
+    <div class="glass-panel auth-container">
+        <div class="auth-header">
+            <div class="auth-brand">
+                <div class="auth-brand-icon"><i class="fa-solid fa-code"></i></div>
+                <span>CodeFixer</span>
+            </div>
+            <p class="auth-subtitle">Welcome back! Ready to resume your streak?</p>
+        </div>
+
+        <form class="auth-form" id="loginForm">
+            
+            <div class="input-group">
+                <label for="username">Username</label>
+                <div class="input-with-icon">
+                    <input type="text" id="username" class="auth-input" placeholder="CoderName99" required minlength="3">
+                    <i class="fa-regular fa-user"></i>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="email">Email Address</label>
+                <div class="input-with-icon">
+                    <input type="email" id="email" class="auth-input" placeholder="you@example.com" required>
+                    <i class="fa-regular fa-envelope"></i>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="password">Password</label>
+                <div class="input-with-icon">
+                    <input type="password" id="password" class="auth-input" placeholder="••••••••" required>
+                    <i class="fa-solid fa-lock"></i>
+                </div>
+            </div>
+
+            <div class="auth-options">
+                <label class="checkbox-group">
+                    <input type="checkbox" checked>
+                    <span>Remember me</span>
+                </label>
+                <a href="#" class="auth-link">Forgot password?</a>
+            </div>
+
+            <button type="submit" class="btn btn-primary auth-btn">
+                Sign In
+            </button>
+        </form>
+
+        <div class="divider">OR CONTINUE WITH</div>
+
+        <div class="social-login">
+            <button class="social-btn github">
+                <i class="fa-brands fa-github"></i> GitHub
+            </button>
+            <button class="social-btn google">
+                <i class="fa-brands fa-google"></i> Google
+            </button>
+        </div>
+
+        <div class="auth-footer">
+            Don't have an account? <a href="register.html" class="auth-link">Create one</a>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const usernameInput = document.getElementById('username').value;
+            const emailInput = document.getElementById('email').value;
+            
+            // Set profile data based on login form
+            localStorage.setItem('codefixer_user', usernameInput);
+            localStorage.setItem('codefixer_email', emailInput);
+
+            // Redirect to profile page as requested
+            window.location.href = 'profile.html';
+        });
+    </script>
+</body>
+</html>
